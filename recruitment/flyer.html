@@ -6,132 +6,128 @@
 <title>YouthMappersAGU 説明資料（第一案）</title>
 <!--
   説明資料（A4縦・2ページ）の原稿です。
+  デザインはデジタル庁デザインシステム（β版）に準拠しています（色・書体・見出し・テーブル・通知バナー）。
   文章を直したら recruitment/README.md の手順で PDF を作り直してください。
   ［ ］で囲んだ部分は差し替え・要確認の箇所です。
 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <style>
   @page { size: A4 portrait; margin: 0; }
   :root {
-    --ink: #1f2a30;
-    --muted: #55636b;
-    --teal: #0f6e6e;
-    --teal-soft: #e3f1f0;
-    --orange: #d9662b;
-    --orange-soft: #fbeee6;
-    --line: #cfdcdb;
-    --todo: #b3261e;
+    /* デジタル庁デザインシステム デザイントークン（抜粋） */
+    --color-key-50: #e8f1fe;
+    --color-key-900: #0017c1;
+    --color-neutral-white: #ffffff;
+    --color-neutral-solid-gray-50: #f2f2f2;
+    --color-neutral-solid-gray-100: #e6e6e6;
+    --color-neutral-solid-gray-420: #949494;
+    --color-neutral-solid-gray-500: #7f7f7f;
+    --color-neutral-solid-gray-600: #666666;
+    --color-neutral-solid-gray-800: #333333;
+    --color-neutral-solid-gray-900: #1a1a1a;
+    --color-primitive-yellow-100: #fff0b3;
+    --color-semantic-error-2: #ce0000;
+    --font-family-sans: "Noto Sans JP", sans-serif;
+    --radius-8: 2.2mm;
+    --radius-12: 3.2mm;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: #8a9599; }
+  html, body { margin: 0; padding: 0; background: var(--color-neutral-solid-gray-100); }
   body {
-    font-family: "Noto Sans JP", "Yu Gothic", "YuGothic", "Meiryo", sans-serif;
-    color: var(--ink);
+    font-family: var(--font-family-sans);
+    color: var(--color-neutral-solid-gray-800);
+    letter-spacing: 0.02em;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
   .page {
-    width: 210mm;
-    height: 297mm;
-    margin: 10mm auto;
-    padding: 12mm 13mm 10mm;
-    background: #fff;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    break-after: page;
-    page-break-after: always;
+    width: 210mm; height: 297mm;
+    margin: 10mm auto; padding: 12mm 14mm 10mm;
+    background: var(--color-neutral-white);
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+    break-after: page; page-break-after: always;
   }
   .page:last-child { break-after: auto; page-break-after: auto; }
-  @media print {
-    html, body { background: #fff; }
-    .page { margin: 0; }
-  }
+  @media print { html, body { background: #fff; } .page { margin: 0; } }
 
-  /* header */
-  .head {
-    position: relative;
-    border-radius: 4mm;
-    padding: 6mm 7mm 5.5mm;
-    color: #fff;
-    background:
-      linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 8mm 8mm,
-      linear-gradient(0deg, rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 8mm 8mm,
-      linear-gradient(120deg, #0f6e6e, #13494f);
+  /* 見出し：肩見出し + rule（dads-heading data-rule） */
+  .head { position: relative; border-bottom: 1.6mm solid var(--color-key-900); padding-bottom: 4mm; margin-bottom: 1mm; }
+  .head .shoulder { display: block; font-size: 10pt; font-weight: 700; line-height: 1.5; margin: 0 0 1mm; }
+  .head h1 { font-size: 20pt; line-height: 1.4; letter-spacing: 0.01em; margin: 0; font-weight: 700; color: var(--color-neutral-solid-gray-800); }
+  .head .lead { font-size: 9.6pt; line-height: 1.7; margin: 2mm 0 0; }
+  .label {
+    position: absolute; top: 0; right: 0;
+    border: 0.3mm solid var(--color-key-900); color: var(--color-key-900); background: var(--color-neutral-white);
+    border-radius: 10mm; font-size: 9pt; font-weight: 700; line-height: 1.3; padding: 0.8mm 3mm;
   }
-  .head .kicker { font-size: 8.5pt; letter-spacing: .12em; opacity: .85; margin: 0 0 1.5mm; }
-  .head h1 { font-size: 19pt; line-height: 1.3; margin: 0; font-weight: 700; }
-  .head .lead { font-size: 9.5pt; line-height: 1.65; margin: 2.5mm 0 0; opacity: .95; }
-  .badge {
-    position: absolute; top: 5mm; right: 6mm;
-    background: var(--orange); color: #fff;
-    font-size: 8.5pt; font-weight: 700;
-    padding: 1mm 3mm; border-radius: 10mm;
-  }
-  .pageno { position: absolute; bottom: 5mm; right: 13mm; font-size: 7.5pt; color: var(--muted); }
+  .pageno { position: absolute; bottom: 5mm; right: 14mm; font-size: 7.5pt; color: var(--color-neutral-solid-gray-600); }
 
+  /* 見出し：chip（dads-heading data-chip） */
   h2 {
-    font-size: 12.5pt; margin: 5mm 0 2mm; color: var(--teal);
-    display: flex; align-items: center; gap: 2mm;
+    position: relative;
+    font-size: 12.5pt; line-height: 1.5; letter-spacing: 0.01em; font-weight: 700;
+    margin: 4.6mm 0 2mm; padding-left: calc(1em / 3 + 0.5em);
   }
-  h2::before { content: ""; width: 1.6mm; height: 5mm; background: var(--orange); border-radius: 1mm; }
-  p, li, td, th, dd, dt { font-size: 9.2pt; line-height: 1.62; }
-  p { margin: 0 0 1.6mm; }
+  h2::before { content: ""; position: absolute; left: 0; top: 0.2em; bottom: 0.1em; width: calc(1em / 3); background: var(--color-key-900); }
+  h3 { font-size: 10pt; line-height: 1.5; margin: 0 0 1.2mm; font-weight: 700; }
+
+  p, li, td, th, dd, dt { font-size: 9pt; line-height: 1.7; }
+  p { margin: 0 0 1.4mm; }
   ul { margin: 0; padding-left: 4.5mm; }
-  .todo { color: var(--todo); font-weight: 700; }
-  .small { font-size: 7.8pt; color: var(--muted); line-height: 1.5; }
+  .todo { color: var(--color-semantic-error-2); font-weight: 700; }
+  .small { font-size: 7.6pt; color: var(--color-neutral-solid-gray-600); line-height: 1.6; }
 
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
-  .box { background: var(--teal-soft); border-radius: 3mm; padding: 3.5mm 4mm; }
-  .box.orange { background: var(--orange-soft); }
-  .box h3 { font-size: 10pt; margin: 0 0 1.5mm; color: var(--teal); }
-  .box.orange h3 { color: var(--orange); }
+  .card { border: 0.3mm solid var(--color-neutral-solid-gray-420); border-radius: var(--radius-12); padding: 3.2mm 4mm; }
+  .card.key { background: var(--color-key-50); border-color: var(--color-key-50); }
 
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 2mm 0 1mm; }
-  .stat { border: 0.3mm solid var(--line); border-radius: 2.5mm; padding: 2mm; text-align: center; }
-  .stat b { display: block; font-size: 14pt; color: var(--teal); line-height: 1.2; }
-  .stat span { font-size: 7.4pt; color: var(--muted); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5mm; margin: 2mm 0 1mm; }
+  .stat { border: 0.3mm solid var(--color-neutral-solid-gray-420); border-radius: var(--radius-8); padding: 1.6mm 1mm; text-align: center; }
+  .stat b { display: block; font-size: 15pt; line-height: 1.3; color: var(--color-key-900); }
+  .stat span { font-size: 7.4pt; line-height: 1.5; color: var(--color-neutral-solid-gray-800); }
 
-  dl.glossary { margin: 0; display: grid; grid-template-columns: 37mm 1fr; row-gap: 1.1mm; column-gap: 3mm; }
-  dl.glossary dt { font-weight: 700; color: var(--teal); font-size: 8.8pt; }
-  dl.glossary dd { margin: 0; font-size: 8.8pt; line-height: 1.55; }
-
-  .timeline { list-style: none; padding: 0; margin: 0; border-left: 0.6mm solid var(--line); }
-  .timeline li { position: relative; padding: 0 0 1.6mm 5mm; }
-  .timeline li::before {
-    content: ""; position: absolute; left: -1.75mm; top: 1.6mm;
-    width: 2.9mm; height: 2.9mm; border-radius: 50%;
-    background: #fff; border: 0.6mm solid var(--teal);
+  /* テーブル（dads-table / dense） */
+  table.dads { width: 100%; border-collapse: collapse; }
+  table.dads :is(th, td) {
+    padding: 1.3mm 2.6mm; text-align: left; vertical-align: baseline;
+    border-bottom: 0.3mm solid var(--color-neutral-solid-gray-500);
+    line-height: 1.55;
   }
-  .timeline .when { font-weight: 700; color: var(--teal); margin-right: 2mm; }
-
-  table.benefit { width: 100%; border-collapse: collapse; margin-top: 1mm; }
-  table.benefit th, table.benefit td { border-bottom: 0.3mm solid var(--line); padding: 1.7mm 2mm; text-align: left; vertical-align: top; }
-  table.benefit thead th { background: var(--teal); color: #fff; font-size: 8.8pt; }
-  table.benefit td:first-child { font-weight: 700; width: 39%; }
-  #page2 h2 { margin: 3.6mm 0 1.6mm; }
-  #page2 table.benefit th, #page2 table.benefit td { padding: 1.1mm 2mm; font-size: 8.7pt; line-height: 1.5; }
-  #page2 .box { padding: 2.8mm 3.6mm; }
-  #page2 .box p { font-size: 8.8pt; line-height: 1.55; margin-bottom: 1mm; }
-  table.benefit td .arrow { color: var(--orange); }
+  table.dads tr:first-child :is(th, td) { border-top: 0.3mm solid var(--color-neutral-solid-gray-500); }
+  table.dads thead th, table.dads th[scope="row"] { background: var(--color-neutral-solid-gray-100); color: var(--color-neutral-solid-gray-900); font-weight: 700; }
+  table.dads thead th { font-size: 8.8pt; }
+  table.glossary th[scope="row"] { width: 38mm; font-size: 8.6pt; }
+  table.glossary td { font-size: 8.6pt; }
+  table.history th[scope="row"] { width: 23mm; white-space: nowrap; font-size: 8.6pt; }
+  table.history td { font-size: 8.6pt; }
+  table.benefit td:first-child { font-weight: 700; width: 40%; }
+  table.benefit td { font-size: 8.6pt; }
+  table.benefit .sub { display: block; font-weight: 400; font-size: 7.6pt; color: var(--color-neutral-solid-gray-600); }
 
   .ideas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
-  .idea { border: 0.4mm solid var(--orange); border-radius: 3mm; padding: 3mm; }
-  .idea .num { display: inline-block; background: var(--orange); color: #fff; font-weight: 700; font-size: 8pt; border-radius: 1mm; padding: 0 1.8mm; margin-bottom: 1mm; }
-  .idea h3 { font-size: 10pt; margin: 0 0 1mm; }
-  .idea p { font-size: 8.6pt; line-height: 1.55; margin: 0; }
+  .idea { border: 0.3mm solid var(--color-neutral-solid-gray-420); border-radius: var(--radius-12); padding: 3mm; }
+  .idea .num {
+    display: inline-block; background: var(--color-key-900); color: var(--color-neutral-white);
+    font-weight: 700; font-size: 8pt; line-height: 1.5; border-radius: 1mm; padding: 0 1.8mm; margin-bottom: 1mm;
+  }
+  .idea p { font-size: 8.6pt; line-height: 1.65; margin: 0; }
 
-  .contact {
+  /* 通知バナー（dads-notification-banner / color-chip） */
+  .banner {
     margin-top: auto;
-    border-radius: 3mm; padding: 3.5mm 4.5mm;
-    background: #13494f; color: #fff;
+    border: 0.5mm solid var(--color-key-900);
+    box-shadow: inset 2.2mm 0 0 0 var(--color-key-900);
+    padding: 3.2mm 4.5mm 3.2mm 7mm;
     display: grid; grid-template-columns: 1fr 1fr; gap: 5mm;
   }
-  .contact h3 { font-size: 10pt; margin: 0 0 1mm; color: #ffd6bf; }
-  .contact li, .contact p { font-size: 8.6pt; line-height: 1.55; }
-  .contact .todo { color: #ffb4a8; }
-  .contact a { color: #fff; }
-  .foot { font-size: 7.3pt; color: var(--muted); margin-top: 2.5mm; }
+  .banner li { font-size: 8.6pt; line-height: 1.65; }
+  #page2 h2 { margin-top: 4mm; }
+  #page2 table.dads :is(th, td) { padding-top: 1mm; padding-bottom: 1mm; }
+  #page2 .ideas + .small { margin-bottom: 4mm; }
+  .foot { font-size: 7.3pt; color: var(--color-neutral-solid-gray-600); margin-top: 2.2mm; }
 </style>
 </head>
 <body>
@@ -139,10 +135,10 @@
 <!-- ================= 1ページ目 ================= -->
 <section class="page" id="page1">
   <header class="head">
-    <span class="badge">第一案</span>
-    <p class="kicker">YOUTHMAPPERS AGU｜青山学院大学</p>
+    <span class="label">第一案</span>
+    <span class="shoulder">YouthMappersAGU｜青山学院大学</span>
     <h1>YouthMappersとYouthMappersAGUの活動</h1>
-    <p class="lead">世界の大学生がつながり、誰でも使える地図をみんなでつくる。<br>私たちはその日本の一員として、2019年から活動しています。</p>
+    <p class="lead">世界の大学生がつながり、誰でも使える地図をみんなでつくる。私たちはその日本の一員として、2019年から活動しています。</p>
   </header>
 
   <h2>YouthMappersとは</h2>
@@ -157,53 +153,40 @@
       </div>
       <p class="small">数値は公式サイト（youthmappers.org/chapters）の掲載値。2026年11月29日確認。</p>
     </div>
-    <div class="box">
+    <div class="card key">
       <h3>何のために地図をつくるの？</h3>
       <ul>
         <li><b>災害・人道支援</b>：被災地や感染症の流行地域では、建物や道路の地図が支援の土台になります。</li>
         <li><b>地図が足りない地域のため</b>：世界には、まだ詳しい地図がない地域がたくさんあります。</li>
         <li><b>身近な地域のため</b>：自分たちの街を歩いて記録し、地域の課題を見える形にします。</li>
       </ul>
-      <p class="small" style="margin-top:1.5mm">つくった地図データはOpenStreetMapに追加され、世界中の誰でも無料で使えます。</p>
+      <p class="small" style="margin:1.4mm 0 0">つくった地図データはOpenStreetMapに追加され、世界中の誰でも無料で使えます。</p>
     </div>
   </div>
 
   <h2>はじめて聞く人のための用語ミニ辞典</h2>
-  <dl class="glossary">
-    <dt>OpenStreetMap（OSM）</dt>
-    <dd>世界中のボランティアがつくる、誰でも編集・利用できる無料の世界地図。いわば「地図のウィキペディア」です。</dd>
-    <dt>マッパソン</dt>
-    <dd>「マップ」＋「マラソン」。みんなで集まって決まった地域を一斉に地図にするイベントです。</dd>
-    <dt>HOT / Tasking Manager</dt>
-    <dd>HOT（人道支援のためのOSMチーム）が運営する作業管理ツール。地図にする範囲を小さなマスに分け、重複なく分担できます。</dd>
-    <dt>検証（バリデーション）</dt>
-    <dd>描かれた地図データが正しく、漏れなく入力されているかを確認する品質チェックの作業です。</dd>
-    <dt>MapSwipe</dt>
-    <dd>衛星画像をスマートフォンでスワイプし、地図にする必要がある場所を見つける支援アプリです。</dd>
-  </dl>
+  <table class="dads glossary">
+    <tbody>
+      <tr><th scope="row">OpenStreetMap</th><td>略してOSM。世界中のボランティアがつくる、誰でも編集・利用できる無料の世界地図。いわば「地図のウィキペディア」です。</td></tr>
+      <tr><th scope="row">マッパソン</th><td>「マップ」＋「マラソン」。みんなで集まって決まった地域を一斉に地図にするイベントです。</td></tr>
+      <tr><th scope="row">HOT / Tasking Manager</th><td>HOT（人道支援のためのOSMチーム）が運営する作業管理ツール。地図にする範囲を小さなマスに分け、重複なく分担できます。</td></tr>
+      <tr><th scope="row">検証（バリデーション）</th><td>描かれた地図データが正しく、漏れなく入力されているかを確認する品質チェックの作業です。</td></tr>
+      <tr><th scope="row">MapSwipe</th><td>衛星画像をスマートフォンでスワイプし、地図にする必要がある場所を見つける支援アプリです。</td></tr>
+    </tbody>
+  </table>
 
   <h2>YouthMappersAGUがこれまでに取り組んだこと</h2>
-  <div class="cols" style="grid-template-columns: 1.35fr 1fr;">
-    <ul class="timeline">
-      <li><span class="when">2019年11月</span>青山学院大学の支部として活動を開始</li>
-      <li><span class="when">2019〜20年</span>国境なき医師団（MSF）のマッパソンに参加し、中央アフリカ共和国の建物を地図化</li>
-      <li><span class="when">2019〜20年</span>MapSwipeのウェブサイトを日本語に翻訳</li>
-      <li><span class="when">2019〜20年</span>Instagram Liveで、地図の描き方と検証の方法を発信</li>
-      <li><span class="when">2022年</span>国連などが主催するハッカソン（UN/EC OSS4SDG）に参加し、3D都市モデル「PLATEAU」のデータをOSMに取り込む方法に挑戦</li>
-      <li><span class="when">2023年2月</span>トルコ・シリア地震の支援マッパソンを開催</li>
-      <li><span class="when">2025年1月</span>「Mappy New Year」：他団体と連携し、与論島（鹿児島県）の建物をオンラインで地図化</li>
-      <li><span class="when todo">［要確認］</span><span class="todo">2025年以降の最新の活動・現在のメンバー数</span></li>
-    </ul>
-    <div class="box orange">
-      <h3>活動のスタイル</h3>
-      <ul>
-        <li>パソコンがあれば、オンラインで国際協力に参加できます。</li>
-        <li>他大学・他団体と一緒にマッパソンを企画してきました。</li>
-        <li>YouthMappersの倫理規定や参加方法などの英語資料を日本語に訳し、公開しています。</li>
-        <li>地図にくわしくなくても大丈夫。初めての人にも、描き方からていねいに伝えます。</li>
-      </ul>
-    </div>
-  </div>
+  <table class="dads history">
+    <tbody>
+      <tr><th scope="row">2019年11月</th><td>青山学院大学の支部として活動を開始</td></tr>
+      <tr><th scope="row">2019〜20年</th><td>国境なき医師団（MSF）のマッパソンに参加し、中央アフリカ共和国の建物を地図化／MapSwipeのウェブサイトを日本語に翻訳／Instagram Liveで地図の描き方と検証の方法を発信</td></tr>
+      <tr><th scope="row">2022年</th><td>国連などが主催するハッカソン（UN/EC OSS4SDG）に参加し、3D都市モデル「PLATEAU」のデータをOSMに取り込む方法に挑戦</td></tr>
+      <tr><th scope="row">2023年2月</th><td>トルコ・シリア地震の支援マッパソンを開催</td></tr>
+      <tr><th scope="row">2025年1月</th><td>「Mappy New Year」：他団体と連携し、与論島（鹿児島県）の建物をオンラインで地図化</td></tr>
+      <tr><th scope="row" class="todo">［要確認］</th><td class="todo">2025年以降の最新の活動・現在のメンバー数</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:2mm">このほか、他大学・他団体と一緒にマッパソンを企画したり、YouthMappersの倫理規定や参加方法などの英語資料を日本語に訳して公開したりしています。地図にくわしくなくても大丈夫です。初めての人にも、描き方からていねいに伝えます。</p>
 
   <span class="pageno">1 / 2</span>
 </section>
@@ -211,35 +194,35 @@
 <!-- ================= 2ページ目 ================= -->
 <section class="page" id="page2">
   <header class="head">
-    <span class="badge">第一案</span>
-    <p class="kicker">FOR STUDENT GROUPS｜他大学の学生団体のみなさまへ</p>
+    <span class="label">第一案</span>
+    <span class="shoulder">他大学の学生団体のみなさまへ</span>
     <h1>参加・連携でできること</h1>
     <p class="lead">加盟しなくても、「まずは一緒に1回やってみる」連携から歓迎します。関わり方は一緒に考えさせてください。</p>
   </header>
 
   <h2>できること と 得られる経験</h2>
-  <table class="benefit">
-    <thead><tr><th>できること</th><th>得られる経験・メリット</th></tr></thead>
+  <table class="dads benefit">
+    <thead><tr><th scope="col">できること</th><th scope="col">得られる経験・メリット</th></tr></thead>
     <tbody>
-      <tr><td>オンラインで地図を描く<br><span class="small">Tasking Managerで世界の支援プロジェクトに参加</span></td><td><span class="arrow">→</span> 自宅や教室から国際協力に関われる。地図データ（GIS）の基礎が身につく。</td></tr>
-      <tr><td>データの品質をチェックする（検証）</td><td><span class="arrow">→</span> データの正確さを確かめる考え方と、一歩進んだ編集スキルが身につく。</td></tr>
-      <tr><td>キャンパスや地元を歩いて地図にする</td><td><span class="arrow">→</span> 身近な地域を新しい視点で見直せる。地域の人とつながるきっかけになる。</td></tr>
-      <tr><td>世界のチャプターや他大学と交流する</td><td><span class="arrow">→</span> 大学や国を越えた仲間ができる。英語で活動を発信する経験になる。</td></tr>
-      <tr><td>オンライン講座で学ぶ<br><span class="small">YouthMappers Academy（全14講座）</span></td><td><span class="arrow">→</span> OSMの基本から検証・現地調査まで、自分のペースで学べる。</td></tr>
-      <tr><td>公式ネットワークの機会に応募する</td><td><span class="arrow">→</span> 条件を満たせば、少額助成・渡航支援・研修などに応募できる（募集時のみ）。</td></tr>
+      <tr><td>オンラインで地図を描く<span class="sub">Tasking Managerで世界の支援プロジェクトに参加</span></td><td>自宅や教室から国際協力に関われる。地図データ（GIS）の基礎が身につく。</td></tr>
+      <tr><td>データの品質をチェックする（検証）</td><td>データの正確さを確かめる考え方と、一歩進んだ編集スキルが身につく。</td></tr>
+      <tr><td>キャンパスや地元を歩いて地図にする</td><td>身近な地域を新しい視点で見直せる。地域の人とつながるきっかけになる。</td></tr>
+      <tr><td>世界のチャプターや他大学と交流する</td><td>大学や国を越えた仲間ができる。英語で活動を発信する経験になる。</td></tr>
+      <tr><td>オンライン講座で学ぶ<span class="sub">YouthMappers Academy（全14講座）</span></td><td>OSMの基本から検証・現地調査まで、自分のペースで学べる。</td></tr>
+      <tr><td>公式ネットワークの機会に応募する</td><td>条件を満たせば、少額助成・渡航支援・研修などに応募できる（募集時のみ）。</td></tr>
     </tbody>
   </table>
 
   <h2>関わり方は2通り</h2>
   <div class="cols">
-    <div class="box">
+    <div class="card">
       <h3>A. YouthMappersAGUと連携する</h3>
       <p>加盟していなくても参加できます。交流会や合同マッピングなど、下の連携案から気軽に始められます。</p>
     </div>
-    <div class="box">
+    <div class="card">
       <h3>B. 自分の大学でチャプターをつくる</h3>
       <p>加盟は無料・人数の下限なし。教員アドバイザー1名以上が必要で、1キャンパス1チャプターまで。既存の団体のまま加盟することもできます。</p>
-      <p class="small">公式の参加規約（2020年6月版）より。<span class="todo">［要確認：最新の条件］</span></p>
+      <p class="small" style="margin:0">公式の参加規約（2020年6月版）より。<span class="todo">［要確認：最新の条件］</span></p>
     </div>
   </div>
 
@@ -261,9 +244,9 @@
       <p>お互いのキャンパスや地元を歩いて、身近な情報を地図に追加します。</p>
     </div>
   </div>
-  <p class="small" style="margin-top:1.5mm">いずれも提案段階です。日程・形式・規模は、ご相談しながら決めたいと考えています。</p>
+  <p class="small" style="margin-top:1.4mm">いずれも提案段階です。日程・形式・規模は、ご相談しながら決めたいと考えています。</p>
 
-  <div class="contact">
+  <div class="banner">
     <div>
       <h3>ご相談いただけること</h3>
       <ul>
