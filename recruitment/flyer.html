@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouthMappersAGU 説明資料（第一案）</title>
+<!--
+  説明資料（A4縦・2ページ）の原稿です。
+  文章を直したら recruitment/README.md の手順で PDF を作り直してください。
+  ［ ］で囲んだ部分は差し替え・要確認の箇所です。
+-->
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  :root {
+    --ink: #1f2a30;
+    --muted: #55636b;
+    --teal: #0f6e6e;
+    --teal-soft: #e3f1f0;
+    --orange: #d9662b;
+    --orange-soft: #fbeee6;
+    --line: #cfdcdb;
+    --todo: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #8a9599; }
+  body {
+    font-family: "Noto Sans JP", "Yu Gothic", "YuGothic", "Meiryo", sans-serif;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    margin: 10mm auto;
+    padding: 12mm 13mm 10mm;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    break-after: page;
+    page-break-after: always;
+  }
+  .page:last-child { break-after: auto; page-break-after: auto; }
+  @media print {
+    html, body { background: #fff; }
+    .page { margin: 0; }
+  }
+
+  /* header */
+  .head {
+    position: relative;
+    border-radius: 4mm;
+    padding: 6mm 7mm 5.5mm;
+    color: #fff;
+    background:
+      linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 8mm 8mm,
+      linear-gradient(0deg, rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 8mm 8mm,
+      linear-gradient(120deg, #0f6e6e, #13494f);
+  }
+  .head .kicker { font-size: 8.5pt; letter-spacing: .12em; opacity: .85; margin: 0 0 1.5mm; }
+  .head h1 { font-size: 19pt; line-height: 1.3; margin: 0; font-weight: 700; }
+  .head .lead { font-size: 9.5pt; line-height: 1.65; margin: 2.5mm 0 0; opacity: .95; }
+  .badge {
+    position: absolute; top: 5mm; right: 6mm;
+    background: var(--orange); color: #fff;
+    font-size: 8.5pt; font-weight: 700;
+    padding: 1mm 3mm; border-radius: 10mm;
+  }
+  .pageno { position: absolute; bottom: 5mm; right: 13mm; font-size: 7.5pt; color: var(--muted); }
+
+  h2 {
+    font-size: 12.5pt; margin: 5mm 0 2mm; color: var(--teal);
+    display: flex; align-items: center; gap: 2mm;
+  }
+  h2::before { content: ""; width: 1.6mm; height: 5mm; background: var(--orange); border-radius: 1mm; }
+  p, li, td, th, dd, dt { font-size: 9.2pt; line-height: 1.62; }
+  p { margin: 0 0 1.6mm; }
+  ul { margin: 0; padding-left: 4.5mm; }
+  .todo { color: var(--todo); font-weight: 700; }
+  .small { font-size: 7.8pt; color: var(--muted); line-height: 1.5; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .box { background: var(--teal-soft); border-radius: 3mm; padding: 3.5mm 4mm; }
+  .box.orange { background: var(--orange-soft); }
+  .box h3 { font-size: 10pt; margin: 0 0 1.5mm; color: var(--teal); }
+  .box.orange h3 { color: var(--orange); }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 2mm 0 1mm; }
+  .stat { border: 0.3mm solid var(--line); border-radius: 2.5mm; padding: 2mm; text-align: center; }
+  .stat b { display: block; font-size: 14pt; color: var(--teal); line-height: 1.2; }
+  .stat span { font-size: 7.4pt; color: var(--muted); }
+
+  dl.glossary { margin: 0; display: grid; grid-template-columns: 37mm 1fr; row-gap: 1.1mm; column-gap: 3mm; }
+  dl.glossary dt { font-weight: 700; color: var(--teal); font-size: 8.8pt; }
+  dl.glossary dd { margin: 0; font-size: 8.8pt; line-height: 1.55; }
+
+  .timeline { list-style: none; padding: 0; margin: 0; border-left: 0.6mm solid var(--line); }
+  .timeline li { position: relative; padding: 0 0 1.6mm 5mm; }
+  .timeline li::before {
+    content: ""; position: absolute; left: -1.75mm; top: 1.6mm;
+    width: 2.9mm; height: 2.9mm; border-radius: 50%;
+    background: #fff; border: 0.6mm solid var(--teal);
+  }
+  .timeline .when { font-weight: 700; color: var(--teal); margin-right: 2mm; }
+
+  table.benefit { width: 100%; border-collapse: collapse; margin-top: 1mm; }
+  table.benefit th, table.benefit td { border-bottom: 0.3mm solid var(--line); padding: 1.7mm 2mm; text-align: left; vertical-align: top; }
+  table.benefit thead th { background: var(--teal); color: #fff; font-size: 8.8pt; }
+  table.benefit td:first-child { font-weight: 700; width: 39%; }
+  #page2 h2 { margin: 3.6mm 0 1.6mm; }
+  #page2 table.benefit th, #page2 table.benefit td { padding: 1.1mm 2mm; font-size: 8.7pt; line-height: 1.5; }
+  #page2 .box { padding: 2.8mm 3.6mm; }
+  #page2 .box p { font-size: 8.8pt; line-height: 1.55; margin-bottom: 1mm; }
+  table.benefit td .arrow { color: var(--orange); }
+
+  .ideas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+  .idea { border: 0.4mm solid var(--orange); border-radius: 3mm; padding: 3mm; }
+  .idea .num { display: inline-block; background: var(--orange); color: #fff; font-weight: 700; font-size: 8pt; border-radius: 1mm; padding: 0 1.8mm; margin-bottom: 1mm; }
+  .idea h3 { font-size: 10pt; margin: 0 0 1mm; }
+  .idea p { font-size: 8.6pt; line-height: 1.55; margin: 0; }
+
+  .contact {
+    margin-top: auto;
+    border-radius: 3mm; padding: 3.5mm 4.5mm;
+    background: #13494f; color: #fff;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5mm;
+  }
+  .contact h3 { font-size: 10pt; margin: 0 0 1mm; color: #ffd6bf; }
+  .contact li, .contact p { font-size: 8.6pt; line-height: 1.55; }
+  .contact .todo { color: #ffb4a8; }
+  .contact a { color: #fff; }
+  .foot { font-size: 7.3pt; color: var(--muted); margin-top: 2.5mm; }
+</style>
+</head>
+<body>
+
+<!-- ================= 1ページ目 ================= -->
+<section class="page" id="page1">
+  <header class="head">
+    <span class="badge">第一案</span>
+    <p class="kicker">YOUTHMAPPERS AGU｜青山学院大学</p>
+    <h1>YouthMappersとYouthMappersAGUの活動</h1>
+    <p class="lead">世界の大学生がつながり、誰でも使える地図をみんなでつくる。<br>私たちはその日本の一員として、2019年から活動しています。</p>
+  </header>
+
+  <h2>YouthMappersとは</h2>
+  <div class="cols">
+    <div>
+      <p>YouthMappers（ユースマッパーズ）は、大学ごとの学生団体（チャプター）がつながる国際ネットワークです。2015年11月に米国で発足し、専攻を問わず学部生・大学院生が参加しています。</p>
+      <p>合言葉は「地図をつくるだけでなく、地図をつくる人を育てる」。地図づくりを通じて、しなやかに強い地域をつくる次世代のリーダーを育てることを目指しています。</p>
+      <div class="stats">
+        <div class="stat"><b>209</b><span>活動中チャプター</span></div>
+        <div class="stat"><b>52</b><span>か国</span></div>
+        <div class="stat"><b>無料</b><span>加盟・参加費</span></div>
+      </div>
+      <p class="small">数値は公式サイト（youthmappers.org/chapters）の掲載値。2026年11月29日確認。</p>
+    </div>
+    <div class="box">
+      <h3>何のために地図をつくるの？</h3>
+      <ul>
+        <li><b>災害・人道支援</b>：被災地や感染症の流行地域では、建物や道路の地図が支援の土台になります。</li>
+        <li><b>地図が足りない地域のため</b>：世界には、まだ詳しい地図がない地域がたくさんあります。</li>
+        <li><b>身近な地域のため</b>：自分たちの街を歩いて記録し、地域の課題を見える形にします。</li>
+      </ul>
+      <p class="small" style="margin-top:1.5mm">つくった地図データはOpenStreetMapに追加され、世界中の誰でも無料で使えます。</p>
+    </div>
+  </div>
+
+  <h2>はじめて聞く人のための用語ミニ辞典</h2>
+  <dl class="glossary">
+    <dt>OpenStreetMap（OSM）</dt>
+    <dd>世界中のボランティアがつくる、誰でも編集・利用できる無料の世界地図。いわば「地図のウィキペディア」です。</dd>
+    <dt>マッパソン</dt>
+    <dd>「マップ」＋「マラソン」。みんなで集まって決まった地域を一斉に地図にするイベントです。</dd>
+    <dt>HOT / Tasking Manager</dt>
+    <dd>HOT（人道支援のためのOSMチーム）が運営する作業管理ツール。地図にする範囲を小さなマスに分け、重複なく分担できます。</dd>
+    <dt>検証（バリデーション）</dt>
+    <dd>描かれた地図データが正しく、漏れなく入力されているかを確認する品質チェックの作業です。</dd>
+    <dt>MapSwipe</dt>
+    <dd>衛星画像をスマートフォンでスワイプし、地図にする必要がある場所を見つける支援アプリです。</dd>
+  </dl>
+
+  <h2>YouthMappersAGUがこれまでに取り組んだこと</h2>
+  <div class="cols" style="grid-template-columns: 1.35fr 1fr;">
+    <ul class="timeline">
+      <li><span class="when">2019年11月</span>青山学院大学の支部として活動を開始</li>
+      <li><span class="when">2019〜20年</span>国境なき医師団（MSF）のマッパソンに参加し、中央アフリカ共和国の建物を地図化</li>
+      <li><span class="when">2019〜20年</span>MapSwipeのウェブサイトを日本語に翻訳</li>
+      <li><span class="when">2019〜20年</span>Instagram Liveで、地図の描き方と検証の方法を発信</li>
+      <li><span class="when">2022年</span>国連などが主催するハッカソン（UN/EC OSS4SDG）に参加し、3D都市モデル「PLATEAU」のデータをOSMに取り込む方法に挑戦</li>
+      <li><span class="when">2023年2月</span>トルコ・シリア地震の支援マッパソンを開催</li>
+      <li><span class="when">2025年1月</span>「Mappy New Year」：他団体と連携し、与論島（鹿児島県）の建物をオンラインで地図化</li>
+      <li><span class="when todo">［要確認］</span><span class="todo">2025年以降の最新の活動・現在のメンバー数</span></li>
+    </ul>
+    <div class="box orange">
+      <h3>活動のスタイル</h3>
+      <ul>
+        <li>パソコンがあれば、オンラインで国際協力に参加できます。</li>
+        <li>他大学・他団体と一緒にマッパソンを企画してきました。</li>
+        <li>YouthMappersの倫理規定や参加方法などの英語資料を日本語に訳し、公開しています。</li>
+        <li>地図にくわしくなくても大丈夫。初めての人にも、描き方からていねいに伝えます。</li>
+      </ul>
+    </div>
+  </div>
+
+  <span class="pageno">1 / 2</span>
+</section>
+
+<!-- ================= 2ページ目 ================= -->
+<section class="page" id="page2">
+  <header class="head">
+    <span class="badge">第一案</span>
+    <p class="kicker">FOR STUDENT GROUPS｜他大学の学生団体のみなさまへ</p>
+    <h1>参加・連携でできること</h1>
+    <p class="lead">加盟しなくても、「まずは一緒に1回やってみる」連携から歓迎します。関わり方は一緒に考えさせてください。</p>
+  </header>
+
+  <h2>できること と 得られる経験</h2>
+  <table class="benefit">
+    <thead><tr><th>できること</th><th>得られる経験・メリット</th></tr></thead>
+    <tbody>
+      <tr><td>オンラインで地図を描く<br><span class="small">Tasking Managerで世界の支援プロジェクトに参加</span></td><td><span class="arrow">→</span> 自宅や教室から国際協力に関われる。地図データ（GIS）の基礎が身につく。</td></tr>
+      <tr><td>データの品質をチェックする（検証）</td><td><span class="arrow">→</span> データの正確さを確かめる考え方と、一歩進んだ編集スキルが身につく。</td></tr>
+      <tr><td>キャンパスや地元を歩いて地図にする</td><td><span class="arrow">→</span> 身近な地域を新しい視点で見直せる。地域の人とつながるきっかけになる。</td></tr>
+      <tr><td>世界のチャプターや他大学と交流する</td><td><span class="arrow">→</span> 大学や国を越えた仲間ができる。英語で活動を発信する経験になる。</td></tr>
+      <tr><td>オンライン講座で学ぶ<br><span class="small">YouthMappers Academy（全14講座）</span></td><td><span class="arrow">→</span> OSMの基本から検証・現地調査まで、自分のペースで学べる。</td></tr>
+      <tr><td>公式ネットワークの機会に応募する</td><td><span class="arrow">→</span> 条件を満たせば、少額助成・渡航支援・研修などに応募できる（募集時のみ）。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>関わり方は2通り</h2>
+  <div class="cols">
+    <div class="box">
+      <h3>A. YouthMappersAGUと連携する</h3>
+      <p>加盟していなくても参加できます。交流会や合同マッピングなど、下の連携案から気軽に始められます。</p>
+    </div>
+    <div class="box">
+      <h3>B. 自分の大学でチャプターをつくる</h3>
+      <p>加盟は無料・人数の下限なし。教員アドバイザー1名以上が必要で、1キャンパス1チャプターまで。既存の団体のまま加盟することもできます。</p>
+      <p class="small">公式の参加規約（2020年6月版）より。<span class="todo">［要確認：最新の条件］</span></p>
+    </div>
+  </div>
+
+  <h2>最初に取り組める連携案（提案）</h2>
+  <div class="ideas">
+    <div class="idea">
+      <span class="num">案1</span>
+      <h3>オンライン活動紹介交流会</h3>
+      <p>60分ほどで、お互いの団体紹介とOSMのミニ体験。まずは顔合わせから。</p>
+    </div>
+    <div class="idea">
+      <span class="num">案2</span>
+      <h3>合同マッピング</h3>
+      <p>Tasking Managerの同じプロジェクトを一緒に地図化。テーマ（防災・国際協力など）は相談して決めます。</p>
+    </div>
+    <div class="idea">
+      <span class="num">案3</span>
+      <h3>キャンパス周辺を歩くマッピング</h3>
+      <p>お互いのキャンパスや地元を歩いて、身近な情報を地図に追加します。</p>
+    </div>
+  </div>
+  <p class="small" style="margin-top:1.5mm">いずれも提案段階です。日程・形式・規模は、ご相談しながら決めたいと考えています。</p>
+
+  <div class="contact">
+    <div>
+      <h3>ご相談いただけること</h3>
+      <ul>
+        <li>YouthMappersとAGUの活動についての質問</li>
+        <li>交流会・合同マッピングの内容や日程</li>
+        <li>チャプター登録の手順や準備</li>
+        <li>その他、地図づくりに関する連携のアイデア</li>
+      </ul>
+    </div>
+    <div>
+      <h3>問い合わせ先</h3>
+      <ul>
+        <li>X：@youthmappers4a1 ／ Instagram：@youthmappers4agu <span class="todo">［要確認：現在の運用状況］</span></li>
+        <li>団体の公開メールアドレス <span class="todo">［要確認］</span></li>
+        <li>GitHub：github.com/furuhashilab/2026youth2_Join_YouthMappers（Issueで受付）</li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot">第一案（2026年11月）｜YouthMappers公式サイト：youthmappers.org ／ OpenStreetMap：openstreetmap.org｜本資料は CC BY 4.0</p>
+
+  <span class="pageno">2 / 2</span>
+</section>
+
+</body>
+</html>
