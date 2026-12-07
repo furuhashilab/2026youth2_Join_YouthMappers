@@ -1,7 +1,5 @@
 # 2026youth2_Join_YouthMappers
 
-公開ページ（GitHub Pages）：https://furuhashilab.github.io/2026youth2_Join_YouthMappers/
-
 ## 他大学への勧誘
 
 - **担当**：連成
@@ -12,9 +10,9 @@
 - **後期中の目標**：少なくとも1団体と具体的に相談し、来年の交流や共同活動につながる次の行動を決める。
 - **リンク**：
   - Issue：[他大学への勧誘｜勧誘文面・説明資料の第一案（#1）](https://github.com/furuhashilab/2026youth2_Join_YouthMappers/issues/1)
-  - 公開ページ：https://furuhashilab.github.io/2026youth2_Join_YouthMappers/recruitment/
-  - 説明資料PDF：https://furuhashilab.github.io/2026youth2_Join_YouthMappers/recruitment/YouthMappersAGU_recruitment_draft1.pdf
-  - ファイル：[`recruitment/`](recruitment/)（直し方は [recruitment/README.md](recruitment/README.md)）
+  - 勧誘文面：[recruitment/messages.md](recruitment/messages.md)
+  - 説明資料PDF：[recruitment/YouthMappersAGU_recruitment_draft1.pdf](recruitment/YouthMappersAGU_recruitment_draft1.pdf)
+  - ファイル一覧と直し方：[recruitment/README.md](recruitment/README.md)
 
 ## ライセンス
 
